@@ -1,0 +1,79 @@
+:root{
+  --bg:#0f1724;
+  --card:#101826;
+  --accent:#06b6d4;
+  --muted:#94a3b8;
+  --btn:#1f2937;
+  --shadow:0 6px 18px rgba(2,6,23,0.6);
+}
+*{box-sizing:border-box;font-family:Inter,"Segoe UI",sans-serif}
+html,body{height:100%}
+body{
+  margin:0;
+  background:linear-gradient(180deg,#071226 0%,#0b1520 100%);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:24px;
+  color:#e6eef6;
+}
+.calculator{
+  width:360px;
+  max-width:100%;
+  background:rgba(255,255,255,0.02);
+  border-radius:16px;
+  padding:18px;
+  box-shadow:var(--shadow);
+  border:1px solid rgba(255,255,255,0.03);
+}
+.display{
+  background:rgba(255,255,255,0.02);
+  padding:12px;
+  border-radius:10px;
+  margin-bottom:12px;
+  min-height:74px;
+}
+.result-preview{
+  color:var(--muted);
+  font-size:14px;
+  text-align:right;
+  margin-bottom:6px;
+  min-height:18px;
+  word-break:break-all;
+}
+.main-screen{
+  font-size:28px;
+  text-align:right;
+  font-weight:600;
+  word-break:break-all;
+}
+.keys{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:10px;
+}
+button.key{
+  background:var(--btn);
+  border:none;
+  color:#e6eef6;
+  padding:16px;
+  border-radius:10px;
+  font-size:18px;
+  cursor:pointer;
+  box-shadow:0 4px 10px rgba(2,6,23,0.6);
+  transition:transform .08s ease,box-shadow .08s ease,background .08s;
+  user-select:none;
+}
+button.key:active{transform:translateY(2px) scale(.995)}
+button.key:hover{box-shadow:0 8px 18px rgba(2,6,23,0.7)}
+.key.op{background:linear-gradient(180deg,#0ea5a1,#059669);color:#071226;font-weight:700}
+.key.clear{background:linear-gradient(180deg,#ef4444,#dc2626);font-weight:700}
+.key.equals{grid-column:span 2;background:linear-gradient(180deg,#06b6d4,#0891b2);color:#041017;font-weight:800}
+.key.zero{grid-column:span 2;text-align:left;padding-left:22px}
+@media (max-width:420px){
+  .calculator{padding:14px}
+  .main-screen{font-size:24px}
+  button.key{padding:12px;font-size:17px}
+}
+button.key:focus{outline:3px solid rgba(6,182,212,0.18)}
+.hint{font-size:12px;color:var(--muted);margin-top:8px;text-align:center}
